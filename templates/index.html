@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Player Prop Browser</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 20px; color: #1f2937; }
+      h1 { color: #111827; }
+      form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
+      label { display: flex; flex-direction: column; font-size: 0.9rem; color: #374151; }
+      select, input { margin-top: 6px; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+      button { padding: 10px 16px; border: none; border-radius: 6px; background: #2563eb; color: white; cursor: pointer; align-self: flex-end; }
+      button:hover { background: #1d4ed8; }
+      .summary { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; }
+      .time-bin { margin-left: 18px; color: #4b5563; }
+      .meta { color: #6b7280; font-size: 0.9rem; margin-bottom: 10px; }
+      .inline { display: flex; gap: 8px; align-items: center; }
+    </style>
+  </head>
+  <body>
+    <h1>Player Prop Browser</h1>
+    <p class="meta">
+      Data source: {{ data_path }} | Showing {{ filtered_count }} of {{ total_count }} rows
+    </p>
+    <form method="get">
+      <label>League
+        <select name="league">
+          <option value="">All</option>
+          {% for league in options.leagues %}
+            <option value="{{ league }}" {% if filters.league == league %}selected{% endif %}>{{ league }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Team
+        <select name="team">
+          <option value="">All</option>
+          {% for team in options.teams %}
+            <option value="{{ team }}" {% if filters.team == team %}selected{% endif %}>{{ team }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Player
+        <select name="player">
+          <option value="">All</option>
+          {% for player in options.players %}
+            <option value="{{ player }}" {% if filters.player == player %}selected{% endif %}>{{ player }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Season
+        <select name="season">
+          <option value="">All</option>
+          {% for season in options.seasons %}
+            <option value="{{ season }}" {% if filters.season and filters.season|string == season %}selected{% endif %}>{{ season }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Stat type
+        <select name="stat_type">
+          <option value="">All</option>
+          {% for stat in options.stat_types %}
+            <option value="{{ stat }}" {% if filters.stat_type == stat %}selected{% endif %}>{{ stat }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Group by
+        <select name="group_by">
+          <option value="player" {% if group_by == "player" %}selected{% endif %}>Player</option>
+          <option value="team" {% if group_by == "team" %}selected{% endif %}>Team</option>
+          <option value="stat_type" {% if group_by == "stat_type" %}selected{% endif %}>Stat type</option>
+        </select>
+      </label>
+      <label>Prop line override (optional)
+        <input name="prop_line" type="number" step="any" placeholder="e.g. 30" value="{{ prop_line_override }}">
+      </label>
+      <div class="inline">
+        <button type="submit">Refresh view</button>
+        <a href="/">Reset filters</a>
+      </div>
+    </form>
+
+    {% if summaries %}
+      {% for summary in summaries %}
+        <div class="summary">
+          <h3>{{ group_by.replace('_', ' ').title() }}: {{ summary.bucket }}</h3>
+          <div>Games: {{ summary.games }} | Prop line used: {{ '%.1f'|format(summary.prop_line) }}</div>
+          <div>Hit rate: {{ '%.1f'|format(summary.hit_rate * 100) }}% ({{ summary.hit_count }} hits / {{ summary.miss_count }} misses)</div>
+          <div>Average {{ summary.stat_type }}: {{ '%.1f'|format(summary.average_stat) }} | Median: {{ '%.1f'|format(summary.median_stat) }}</div>
+          {% if summary.time_bins %}
+            <div class="time-bin"><strong>Time-of-hit breakdown:</strong></div>
+            {% for bin in summary.time_bins %}
+              <div class="time-bin">• {{ bin.time_bin }} — hit {{ '%.0f'|format(bin.hit_rate * 100) }}% of {{ bin.games }} games (avg stat: {{ '%.1f'|format(bin.average_stat) }})</div>
+            {% endfor %}
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No data matches the selected filters.</p>
+    {% endif %}
+  </body>
+</html>
