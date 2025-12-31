@@ -1,0 +1,13 @@
+league,player,team,season,game_date,opponent,stat_type,stat_value,prop_line,time_bin
+NFL,Patrick Mahomes II,Kansas City Chiefs,2023,2023-10-15,Bills,passing_yards,318,285,Q3
+NFL,Patrick Mahomes II,Kansas City Chiefs,2023,2023-12-03,Packers,passing_yards,292,295,Q4
+NFL,Justin Jefferson,Minnesota Vikings,2023,2023-10-09,Bears,receiving_yards,152,88,Q2
+NFL,Christian McCaffrey,San Francisco 49ers,2023,2023-11-12,Jaguars,rushing_yards,115,75,Q1
+NFL,Christian McCaffrey,San Francisco 49ers,2023,2023-12-17,Cardinals,rushing_yards,89,77,Q3
+NFL,Travis Kelce,Kansas City Chiefs,2022,2022-12-24,Seahawks,receiving_yards,113,72,Q2
+NBA,LeBron James,Los Angeles Lakers,2023,2023-11-01,Clippers,points,35,28,Q3
+NBA,LeBron James,Los Angeles Lakers,2023,2023-12-15,Spurs,points,30,27,Q2
+NBA,Stephen Curry,Golden State Warriors,2023,2023-10-27,Kings,points,41,29,Q4
+NBA,Stephen Curry,Golden State Warriors,2023,2023-11-10,Cavaliers,three_pointers_made,7,4.5,Q3
+NBA,Shai Gilgeous-Alexander,Oklahoma City Thunder,2023,2023-12-01,Lakers,points,34,29,Q2
+NBA,Nikola Jokic,Denver Nuggets,2023,2023-12-20,Mavericks,assists,12,9.5,Q4
